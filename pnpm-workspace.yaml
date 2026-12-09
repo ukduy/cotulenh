@@ -1,3 +1,5 @@
+# Keep the same dependency layout on local Windows and Linux CI.
+nodeLinker: hoisted
 # Vite/Vitest use esbuild's platform binary installer.
 allowBuilds:
   esbuild: true
