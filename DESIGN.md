@@ -190,4 +190,3 @@ Risky release opens the detailed confirmation review before the move proceeds. A
 - Don't rasterize the interactive board or terrain.
 - Don't remove the visible enlargement label or shrink enlarged mode to phone width.
 - Don't add decorative eyebrow text to the practice heading.
-

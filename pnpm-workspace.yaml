@@ -1,0 +1,3 @@
+# Vite/Vitest use esbuild's platform binary installer.
+allowBuilds:
+  esbuild: true
