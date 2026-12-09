@@ -33,8 +33,8 @@ export const descriptions: Record<Kind, Pair> = {
     "Move any distance horizontally or vertically on a clear line; capture only adjacent pieces. Keep your commander safe and out of direct line of sight of the enemy commander.",
   ],
   headquarters: [
-    "Đứng yên và không tấn công. Là vật cản có thể bị bắt trong bản luyện tập.",
-    "Stationary and cannot attack. Acts as a capturable obstacle in this training variant.",
+    "Đứng yên, không tấn công. Tư lệnh được vào/rời Sở chỉ huy cùng phe. Bị phá sẽ mất cả Tư lệnh bên trong; không được vào nơi đang bị đe dọa.",
+    "Stationary; cannot attack. Your commander may enter and leave. Capturing HQ also removes the commander inside; entry into danger is illegal.",
   ],
   infantry: [
     "Đi và bắt quân 1 bước ngang/dọc. Qua sông ở mọi vị trí.",
@@ -98,14 +98,14 @@ export const ui = {
   select: ["Chọn một quân đỏ để bắt đầu.", "Select a red piece to begin."],
   guideTitle: ["Hiểu quân, hiểu nước đi", "Know your pieces"],
   guideBody: [
-    "Kéo quân hoặc bấm chọn rồi bấm đích. Chấm tròn là nước hợp lệ; vòng viền là mục tiêu. Khi kéo, cảnh báo xuất hiện trước khi thả nếu quân có nguy cơ bị bắt.",
-    "Drag a piece, or select it and click a destination. Dots mark legal moves; rings mark targets. While dragging, warnings appear before you release if a piece could be captured.",
+    "Kéo quân hoặc bấm chọn rồi bấm đích. Đưa Tư lệnh vào sở hoặc quân lên phương tiện cùng phe; chọn thành viên ở thanh dưới bàn để tách quân. Chấm tròn là nước hợp lệ; vòng viền là mục tiêu. Khi kéo, cảnh báo xuất hiện trước khi thả nếu quân có nguy cơ bị bắt.",
+    "Drag a piece, or select it and click a destination. Move onto friendly HQ/carriers to board; select a member below the board to disembark. Dots mark legal moves; rings mark targets. While dragging, warnings appear before you release if a piece could be captured.",
   ],
   pieces: ["Sổ tay quân cờ", "Piece handbook"],
-  training: ["Bản luyện tập 0.1", "Training edition 0.1"],
+  training: ["Bản luyện tập 0.2", "Training edition 0.2"],
   trainingNote: [
-    "Chưa áp dụng chở quân và phong anh hùng.",
-    "Transport and hero promotion are not included.",
+    "Đã có vào Sở chỉ huy và chở quân; chưa phong anh hùng.",
+    "HQ entry and transport included; no hero promotion.",
   ],
   saved: ["Đã lưu trên thiết bị", "Saved on this device"],
   saveError: [
@@ -223,8 +223,8 @@ export const ui = {
     "One action per turn. Protect your commander and avoid direct commander line of sight. No legal moves means a loss. A draw occurs on threefold repetition, 120 plies without a capture, or 400 plies total.",
   ],
   rulesLimits: [
-    "Đội hình đối xứng được chọn riêng cho bài luyện. Chưa có chở quân, tổ hợp nhiều hành động, phong anh hùng, bố trí bí mật hay thi đấu tính điểm/thời gian. Máy bay không tự mất khi vùng phòng không di chuyển tới; giới hạn được kiểm tra khi máy bay hành động.",
-    "A symmetric teaching formation is used. No transport, multi-action stacks, hero promotion, hidden setup or scored/timed competitions. Aircraft are not automatically removed when air defence moves nearby; restrictions are checked on flight.",
+    "Đội hình đối xứng được chọn riêng cho bài luyện. Có vào Sở chỉ huy và chở quân: Xe tăng/Máy bay chở 1 Tư lệnh, Bộ binh hoặc Dân quân; Tàu chở tối đa 2 quân (kể cả Xe tăng/Máy bay và quân trên lưng). Mỗi lượt lên, đón, di chuyển cả nhóm hoặc xuống một quân; bắt phương tiện mất cả nhóm. Chưa có tổ hợp nhiều hành động, phong anh hùng, bố trí bí mật hay thi đấu tính điểm/thời gian. Máy bay không tự mất khi vùng phòng không di chuyển tới; giới hạn được kiểm tra khi máy bay hành động.",
+    "A symmetric teaching formation is used. HQ entry and transport: tanks/aircraft carry one commander, infantry or militia; ships carry at most two units including tanks/aircraft and their passengers. Boarding, pickup, moving a group or disembarking each takes one turn. Capturing a carrier removes its passengers. No multi-action stacks, hero promotion, hidden setup or scored/timed competitions. Aircraft are not automatically removed when air defence moves nearby; restrictions are checked on flight.",
   ],
   sources: ["Nguồn đối chiếu", "Reference sources"],
   notSavedLesson: [

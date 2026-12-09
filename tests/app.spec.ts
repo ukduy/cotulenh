@@ -142,7 +142,7 @@ test("responsive light/dark, English, keyboard, handbook, rules and damaged save
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.evaluate(() => localStorage.setItem("cotulenh.game.v1", "{bad"));
+  await page.evaluate(() => localStorage.setItem("cotulenh.game.v2", "{bad"));
   await page.reload();
   await expect(page.locator(".message")).toContainText(
     "Ván lưu không tương thích",

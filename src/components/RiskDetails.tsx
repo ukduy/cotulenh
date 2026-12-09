@@ -22,6 +22,10 @@ export function RiskDetails({
               : "The aircraft will be lost immediately on attack."}
           </strong>
           <p>
+            {vi ? "Quân sẽ mất: " : "Units lost: "}
+            {report.losses.map((p) => tr(names[p.kind], lang)).join(", ")}
+          </p>
+          <p>
             {vi ? "Vùng phòng không của: " : "Air defence from: "}
             {report.defenders
               .map((p) => `${tr(names[p.kind], lang)} ${coord(p)}`)

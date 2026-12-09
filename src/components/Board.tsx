@@ -335,10 +335,14 @@ export function Board({
         )}
         {Array.from({ length: 132 }, (_, i) => {
           const p = { x: i % 11, y: Math.floor(i / 11) },
-            piece = at(state, p),
+            piece =
+              selectedPiece && same(selectedPiece, p)
+                ? selectedPiece
+                : at(state, p),
             move = moves.find((m) => same(m.to, p));
           const chosen = !!piece && piece.id === selected;
-          const label = `${coord(p)}${piece ? `, ${tr(names[piece.kind], lang)}, ${piece.side === "red" ? (lang === "vi" ? "đỏ" : "red") : lang === "vi" ? "xanh" : "blue"}` : ""}${move && showHelp ? (lang === "vi" ? ", hợp lệ" : ", legal") : ""}`;
+          const occupants = state.pieces.filter((q) => same(q, p));
+          const label = `${occupants.length > 1 ? occupants.map((q) => tr(names[q.kind], lang)).join(" + ") + ", " : ""}${coord(p)}${piece ? `, ${tr(names[piece.kind], lang)}, ${piece.side === "red" ? (lang === "vi" ? "đỏ" : "red") : lang === "vi" ? "xanh" : "blue"}` : ""}${move && showHelp ? (lang === "vi" ? ", hợp lệ" : ", legal") : ""}`;
           return (
             <g
               key={i}
@@ -418,6 +422,14 @@ export function Board({
                 <g opacity={dragging?.piece.id === piece.id ? 0.3 : 1}>
                   <title>{tr(names[piece.kind], lang)}</title>
                   <PieceToken kind={piece.kind} side={piece.side} />
+                </g>
+              )}
+              {occupants.length > 1 && (
+                <g className="stack-badge" pointerEvents="none">
+                  <circle cx="16" cy="-16" r="9" />
+                  <text x="16" y="-12">
+                    {occupants.length}
+                  </text>
                 </g>
               )}
               {chosen && <circle className="selection-ring" r="23" />}

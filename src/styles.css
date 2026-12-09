@@ -1343,3 +1343,39 @@ dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+.stack-selector {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stack-selector > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.stack-selector button {
+  min-height: 44px;
+  flex-wrap: wrap;
+}
+.stack-selector button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent);
+}
+.stack-selector small {
+  font-size: 11px;
+}
+.stack-selector p {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.stack-badge circle {
+  fill: var(--surface);
+  stroke: var(--ink);
+}
+.stack-badge text {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}

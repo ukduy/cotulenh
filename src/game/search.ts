@@ -1,5 +1,6 @@
 import {
   advance,
+  victims,
   legalMoves,
   other,
   VALUES,
@@ -31,14 +32,8 @@ export function chooseMove(
   const order = (state: State, moves: Move[]) =>
     moves.sort(
       (a, b) =>
-        VALUES[
-          state.pieces.find((p) => p.id === b.capture)?.kind ?? "headquarters"
-        ] *
-          (b.capture ? 1 : 0) -
-        VALUES[
-          state.pieces.find((p) => p.id === a.capture)?.kind ?? "headquarters"
-        ] *
-          (a.capture ? 1 : 0),
+        victims(state, b).reduce((n, p) => n + VALUES[p.kind], 0) -
+        victims(state, a).reduce((n, p) => n + VALUES[p.kind], 0),
     );
   const root = order(s, legalMoves(s));
   if (!root.length) return { move: null, nodes, depth: 0 };

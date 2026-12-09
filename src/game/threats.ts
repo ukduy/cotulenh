@@ -1,5 +1,7 @@
 import {
   advance,
+  group,
+  victims,
   defended,
   legalMoves,
   other,
@@ -13,6 +15,7 @@ export type RiskReport = {
   threats: Threat[];
   sacrifice: boolean;
   defenders: Piece[];
+  losses: Piece[];
 };
 export const hasRisk = (r: RiskReport) => r.sacrifice || r.threats.length > 0;
 /** Read-only one-reply analysis, not a claim about forced loss or deeper tactics. */
@@ -23,6 +26,7 @@ export function analyzeRisk(state: State, move: Move): RiskReport {
     threats: [],
     sacrifice: move.mode === "sacrifice",
     defenders: [],
+    losses: move.mode === "sacrifice" ? group(state, move.piece) : [],
   };
   if (report.sacrifice) {
     report.defenders = state.pieces.filter(
@@ -35,17 +39,20 @@ export function analyzeRisk(state: State, move: Move): RiskReport {
   const replies = legalMoves(next);
   const previous = legalMoves({ ...state, turn: other(state.turn) });
   const oldThreats = new Set(
-    previous.filter((m) => m.capture).map((m) => `${m.piece}:${m.capture}`),
+    previous.flatMap((m) => victims(state, m).map((p) => `${m.piece}:${p.id}`)),
   );
   // Warn for the moving piece and newly exposed allies. Do not repeat unrelated existing threats.
-  const captures = replies.filter(
-    (m) =>
-      m.capture &&
-      (m.capture === move.piece || !oldThreats.has(`${m.piece}:${m.capture}`)),
-  );
-  for (const reply of captures) {
+  const moving = new Set(group(state, move.piece).map((p) => p.id));
+  if (move.pickup) for (const p of group(state, move.pickup)) moving.add(p.id);
+  for (const reply of replies) {
+    const targets = victims(next, reply);
+    if (
+      !targets.some(
+        (p) => moving.has(p.id) || !oldThreats.has(reply.piece + ":" + p.id),
+      )
+    )
+      continue;
     const attacker = next.pieces.find((p) => p.id === reply.piece)!;
-    const target = next.pieces.find((p) => p.id === reply.capture)!;
     let threat = report.threats.find((t) => t.attacker.id === attacker.id);
     if (!threat) {
       threat = {
@@ -55,8 +62,9 @@ export function analyzeRisk(state: State, move: Move): RiskReport {
       };
       report.threats.push(threat);
     }
-    if (!threat.targets.some((p) => p.id === target.id))
-      threat.targets.push(target);
+    for (const target of targets)
+      if (!threat.targets.some((p) => p.id === target.id))
+        threat.targets.push(target);
   }
   return report;
 }

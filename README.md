@@ -2,7 +2,7 @@
 
 Website React + TypeScript dành cho người mới: chơi với máy ngay trong trình duyệt, không cần backend hay API AI.
 
-**Bản luyện tập `training-1`, chưa phải luật thi đấu đầy đủ.** Có 11 loại quân, sông/biển, phòng không, bắn tại chỗ; chưa có chở quân, tổ hợp quân và phong anh hùng. Xem [RULES.md](RULES.md) và màn hình **Luật luyện tập** trong ứng dụng.
+**Bản luyện tập `training-2`, chưa phải luật thi đấu đầy đủ.** Có 11 loại quân, sông/biển, phòng không, bắn tại chỗ; đã có Tư lệnh vào Sở chỉ huy, chở quân, cảnh báo cả tổ hợp và AI tương ứng; chưa có nhiều đòn trong một lượt hoặc phong anh hùng. Xem [RULES.md](RULES.md) và màn hình **Luật luyện tập** trong ứng dụng.
 
 ## Chạy local
 

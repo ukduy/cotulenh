@@ -10,7 +10,7 @@ import {
 } from "./engine";
 export type Game = { states: State[]; moves: Move[] };
 export const freshGame = (): Game => ({ states: [initialState()], moves: [] });
-export const SAVE_KEY = "cotulenh.game.v1";
+export const SAVE_KEY = "cotulenh.game.v2";
 export function decodeGame(raw: string): Game {
   if (raw.length > 200000) throw Error("Save too large");
   const data: unknown = JSON.parse(raw);

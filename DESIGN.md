@@ -190,3 +190,6 @@ Risky release opens the detailed confirmation review before the move proceeds. A
 - Don't rasterize the interactive board or terrain.
 - Don't remove the visible enlargement label or shrink enlarged mode to phone width.
 - Don't add decorative eyebrow text to the practice heading.
+
+## Transport selection
+Groups have a numbered SVG badge and accessible member names. An inline, wrapping row below the board selects carrier or passenger, with 44px minimum controls and pressed state in both themes. Selected passengers can be dragged from the shared square.

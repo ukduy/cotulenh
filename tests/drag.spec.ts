@@ -16,8 +16,8 @@ async function seed(page: Page) {
     state = applyMove(state, move);
   }
   await page.addInitScript(
-    (data) => localStorage.setItem("cotulenh.game.v1", JSON.stringify(data)),
-    { ruleset: "training-1", moves },
+    (data) => localStorage.setItem("cotulenh.game.v2", JSON.stringify(data)),
+    { ruleset: "training-2", moves },
   );
   await page.goto("./");
   await expect(page.locator(".history li")).toHaveCount(2);
@@ -80,7 +80,7 @@ test("drag warns before release; escape, outside, cancel and click confirmation 
   await expect(page.locator(".history li")).toHaveCount(4, { timeout: 20000 });
   expect(
     await page.evaluate(
-      () => JSON.parse(localStorage.getItem("cotulenh.game.v1")!).moves[2].to,
+      () => JSON.parse(localStorage.getItem("cotulenh.game.v2")!).moves[2].to,
     ),
   ).toEqual({ x: 4, y: 6 });
 });

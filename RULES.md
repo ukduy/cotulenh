@@ -1,4 +1,4 @@
-# Bộ luật luyện tập `training-1`
+# Bộ luật luyện tập `training-2`
 
 Người dùng đồng ý ngày 2026-12-09. Đây là hợp đồng hành vi của engine, **không tuyên bố tương đương luật thi đấu chính thức**.
 
@@ -8,7 +8,7 @@ Người dùng đồng ý ngày 2026-12-09. Đây là hợp đồng hành vi c�
 
 ## Đi và bắt
 
-Khoảng cách tính bằng đoạn giữa hai giao điểm. Đường đi ngang, dọc hoặc chéo 45° nếu quân cho phép. Quân cùng bên chặn đích; không chồng quân.
+Khoảng cách tính bằng đoạn giữa hai giao điểm. Đường đi ngang, dọc hoặc chéo 45° nếu quân cho phép. Quân cùng bên chặn đích, trừ lên phương tiện, đón quân hoặc Tư lệnh vào Sở chỉ huy theo mục dưới.
 
 | Quân               | Di chuyển / bắt quân                                                                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -39,9 +39,19 @@ Mỗi bên một hành động mỗi lượt. Không cho nước khiến Tư l�
 
 Tư lệnh bị bắt hoặc bên tới lượt hết nước hợp lệ thì thua. Hòa khi thế cờ (loại quân, bên, vị trí, bên tới lượt) lặp 3 lần, 120 lượt liên tiếp không bắt quân, hoặc đạt 400 lượt tổng. Không giới hạn thời gian.
 
+## Sở chỉ huy và chở quân (training-2)
+
+- Chỉ Tư lệnh vào Sở chỉ huy cùng phe, theo nước đi ngang/dọc thông thường. Chọn Tư lệnh trong danh sách dưới bàn để rời sở. Sở đứng nguyên. Không cho vào sở đang bị đối thủ tấn công; phá sở mất cả Tư lệnh bên trong.
+- Xe tăng và Máy bay chở tối đa một Bộ binh, Dân quân hoặc Tư lệnh. Hải quân chở tối đa hai quân tổng cộng, cho phép Xe tăng/Máy bay và quân trên lưng. Không chở Pháo binh. Công binh giữ cơ chế hỗ trợ vượt sông kề bên của bản luyện tập.
+- Quân đi tới phương tiện cùng phe để lên; phương tiện đi tới quân tương thích để đón. Áp dụng hướng, tầm, vật cản, địa hình và phòng không như nước đi thường. Không bắt quân cùng phe. Lên tàu là ngoại lệ cho phép quân được chở nằm trên biển.
+- Mỗi lượt thực hiện một hành động: lên, đón, di chuyển phương tiện cùng nhóm hoặc cho một quân/nhóm con rời phương tiện theo nước đi của nó. Không được xuống ô biển trống nếu loại quân không đứng được trên biển. Quân rời phương tiện bằng đòn bắn tại chỗ vẫn ở trên phương tiện; chỉ nước chuyển vị trí mới tách khỏi nhóm.
+- Bắt phương tiện loại cả quân trên lưng, kể cả tổ hợp lồng nhau. Máy bay hy sinh mất cả quân đang chở. Tư lệnh bên trong không đối mặt trực tiếp nhưng vẫn bị đe dọa khi phương tiện bị đánh. Không được đi nước làm mất Tư lệnh của mình.
+- Số nhỏ trên quân cho biết số quân cùng tọa độ. Chọn quân trong thanh dưới bàn, rồi click/kéo tới đích. Cảnh báo liệt kê toàn bộ quân có thể mất; AI dùng cùng luật và giá trị toàn tổ hợp.
+- Đây là giới hạn công khai của bản luyện tập, chưa triển khai hợp đồng nhiều đòn trong một lượt của luật đầy đủ. Ván cũ giữ nguyên ở khóa localStorage v1; bản mới dùng v2, không diễn giải lại nước cũ bằng luật mới.
+
 ## Chưa áp dụng
 
-Chở quân, tổ hợp nhiều hành động, phong anh hùng, Tư lệnh nhập Sở chỉ huy, tự bố trí/bí mật, điểm thi đấu và mục tiêu chiến lược riêng. Bổ sung cần tăng `RULESET`, thêm tests và quyết định cách xử lý ván cũ.
+Tổ hợp nhiều hành động trong một lượt, phong anh hùng, tự bố trí/bí mật, điểm thi đấu và mục tiêu chiến lược riêng. Bổ sung cần tăng `RULESET`, thêm tests và quyết định cách xử lý ván cũ.
 
 ## Nguồn đối chiếu
 

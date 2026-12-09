@@ -269,7 +269,11 @@ export default function App() {
   }
   function choose(p: Point, sourceId?: string) {
     const piece = at(state, p);
-    if (!sourceId && piece?.side === state.turn) {
+    if (
+      !sourceId &&
+      piece?.side === state.turn &&
+      !moves.some((m) => same(m.to, p))
+    ) {
       setSelected(piece.id === selected ? undefined : piece.id);
       setHandbook(piece.kind);
       setNotice(piece.kind === "headquarters" ? "headquarters" : "");
@@ -585,6 +589,59 @@ export default function App() {
                   onDragEnd={() => setDragPreview(undefined)}
                 />
               </div>
+              {selectedPiece &&
+                state.pieces.filter((p) => same(p, selectedPiece)).length >
+                  1 && (
+                  <section
+                    className="stack-selector"
+                    aria-label={
+                      lang === "vi"
+                        ? "Chọn quân trong tổ hợp"
+                        : "Choose a unit in the group"
+                    }
+                  >
+                    <strong>
+                      {lang === "vi"
+                        ? "Chọn quân để đi"
+                        : "Choose a unit to move"}{" "}
+                      · {coord(selectedPiece)}
+                    </strong>
+                    <div>
+                      {state.pieces
+                        .filter((p) => same(p, selectedPiece))
+                        .map((p) => (
+                          <button
+                            key={p.id}
+                            className="secondary"
+                            disabled={!enabled}
+                            aria-pressed={selected === p.id}
+                            onClick={() => {
+                              setSelected(p.id);
+                              setHandbook(p.kind);
+                              setNotice("");
+                            }}
+                          >
+                            <Glyph kind={p.kind} size={18} />
+                            {tr(names[p.kind], lang)}
+                            <small>
+                              {p.aboard
+                                ? lang === "vi"
+                                  ? "Rời tổ hợp"
+                                  : "Leave group"
+                                : lang === "vi"
+                                  ? "Cả tổ hợp"
+                                  : "Whole group"}
+                            </small>
+                          </button>
+                        ))}
+                    </div>
+                    <p>
+                      {lang === "vi"
+                        ? "Chọn phương tiện để chở cả nhóm; chọn quân bên trong để đi riêng. Mỗi thao tác dùng một lượt. Phương tiện bị bắt sẽ mất cả quân đang chở."
+                        : "Select the carrier to move the group, or a passenger to leave. Each action takes one turn. Capturing the carrier removes its passengers too."}
+                    </p>
+                  </section>
+                )}
               <div className="player-strip">
                 <div className="avatar red-avatar">
                   <Flag size={22} />
@@ -873,7 +930,17 @@ export default function App() {
                               </span>
                               <span>
                                 {tr(names[piece.kind], lang)}
-                                <small>{t(move.mode)}</small>
+                                <small>
+                                  {move.board
+                                    ? lang === "vi"
+                                      ? "Vào tổ hợp"
+                                      : "Board"
+                                    : move.pickup
+                                      ? lang === "vi"
+                                        ? "Đón quân"
+                                        : "Pick up"
+                                      : t(move.mode)}
+                                </small>
                               </span>
                               <strong>
                                 {coord(move.from)} {move.capture ? "×" : "→"}{" "}

@@ -139,8 +139,9 @@ describe("training rules", () => {
     const trapped = makeState([
       p("r", "commander", "red", 10, 11),
       p("b", "commander", "blue", 3, 0),
-      p("x", "headquarters", "red", 9, 11),
-      p("y", "headquarters", "red", 10, 10),
+      p("x", "headquarters", "blue", 9, 11),
+      p("y", "headquarters", "blue", 10, 10),
+      p("z", "artillery", "blue", 9, 10),
     ]);
     expect(finishTurn(trapped).winner).toBe("blue");
   });
@@ -196,7 +197,11 @@ describe("training rules", () => {
       const move = ms[(i * 7) % ms.length];
       const side = s.turn;
       s = finishTurn(applyMove(s, move));
-      expect(new Set(s.pieces.map(coord)).size).toBe(s.pieces.length);
+      expect(new Set(s.pieces.filter((p) => !p.aboard).map(coord)).size).toBe(
+        s.pieces.filter((p) => !p.aboard).length,
+      );
+      for (const p of s.pieces.filter((p) => p.aboard))
+        expect(coord(p)).toBe(coord(s.pieces.find((q) => q.id === p.aboard)!));
       expect(new Set(s.pieces.map((p) => p.id)).size).toBe(s.pieces.length);
       expect(threatened(s, side)).toBe(false);
     }

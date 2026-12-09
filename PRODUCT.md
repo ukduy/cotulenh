@@ -20,7 +20,7 @@ Learn moves through interaction, understand why moves are legal, and practice ag
 
 ## Capabilities and Constraints
 
-User approved a labelled training variant on 2026-12-09: eleven piece types, terrain, air defence, no transport stacks or hero promotion. This is not a tournament rules implementation. Vietnamese default, English alternative, light and dark themes. No external AI API. Browser-local saves, hints, undo, replay. No online multiplayer.
+User approved a labelled training variant on 2026-12-09: eleven piece types, terrain, air defence, HQ entry and transport stacks added in training-2; no multi-action turns or hero promotion. This is not a tournament rules implementation. Vietnamese default, English alternative, light and dark themes. No external AI API. Browser-local saves, hints, undo, replay. No online multiplayer.
 
 ## Product Principles
 
